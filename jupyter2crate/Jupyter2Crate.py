@@ -435,12 +435,12 @@ class Jupyter2Crate:
         #     URIRef('name'),
         #     Literal(self.exp['title'], lang='en')
         # ))
-        # lastchange = datetime.strptime(self.exp['lastchange'], '%Y-%m-%d %H:%M:%S')
-        # self.graph.add((
-        #     self.graph_dir,
-        #     URIRef('datePublished'),
-        #     Literal(lastchange, datatype=XSD.dateTime)
-        # ))
+        exported = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        self.graph.add((
+            self.graph_dir,
+            URIRef('datePublished'),
+            Literal(exported, datatype=XSD.dateTime)
+        ))
 
         # FIXME: adjust to corresponding license
         license_id = URIRef('https://creativecommons.org/licenses/by/4.0/')
